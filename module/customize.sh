@@ -23,7 +23,6 @@ aconfig_map_fix() {
     fi
 
     ui_print "[+] Fixing AConfig maps"
-    ui_print
 
     if [ -d "$TARGET_DIR" ];
         then
