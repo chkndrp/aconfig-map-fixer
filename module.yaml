@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/KernelSU-Modules/tools/main/schemas/module.schema.json
+schemaVersion: 1
+id: aconfig-map-fixer
+name: AConfig Map fixer
+summary: A flashable script to fix AConfig maps after testing DSUs.
+description: README.md
+license: GPL-3.0-or-later
+homepage: https://github.com/chkndrp/aconfig-map-fixer
+support: https://github.com/chkndrp/aconfig-map-fixer/issues
+tags: [system, dsu, utility, fix]
+kind: script
+authors:
+  - name: chkndrp
+    url: https://github.com/chkndrp
+release:
+  assetPattern: "aconfig-map-fixer-*.zip"
