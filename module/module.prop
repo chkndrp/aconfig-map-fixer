@@ -1,0 +1,6 @@
+id=aconfig-map-fixer
+name=AConfig map fixer
+description=Simple flashable script to fix AConfig maps after testing DSUs.
+author=chkndrp
+version=v1.0
+versionCode=1

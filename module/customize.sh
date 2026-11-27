@@ -1,4 +1,4 @@
-#  AConfig map fixer
+#  Simple flashable script to fix AConfig maps after testing DSUs.
 #  Copyright (C) 2026 chkndrp
 #
 #  This program is free software: you can redistribute it and/or modify
