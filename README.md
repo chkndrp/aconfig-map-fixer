@@ -22,6 +22,17 @@ There's probably nothing that can be done that i can think of.
 The metadata partition is not accessible from android even with `adb` permissions,
 you should probably backup all of your data, and factory reset the device.
 
+## How do i build this from source? 
+Just run the build script at the root of the repo. The minimum requirement for this is `~python3.10`:
+
+```shell 
+python build.py 
+``` 
+```shell
+# Created /home/user/module/build/aconfig-map-fixer-x.x.zip
+# Created /home/user/module/build/aconfig-map-fixer.zip (for permalink purposes)
+```
+
 ## Installation
 - [Download module archive from releases](https://github.com/chkndrp/aconfig-map-fixer/releases/latest/download/aconfig-map-fixer.zip). There is also a [mirror at SourceForge](https://sourceforge.net/projects/aconfig-map-fixer/files)
 - Flash it in any superuser manager
