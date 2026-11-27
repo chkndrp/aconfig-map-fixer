@@ -14,30 +14,46 @@
 #  You should have received a copy of the GNU General Public License
 #  along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-TARGET_DIR="/metadata/aconfig/maps"
-BACKUP_DIR="/metadata/aconfig/maps.bak"
+aconfig_map_fix() {
+    TARGET_DIR="/metadata/aconfig/maps"
+    BACKUP_DIR="/metadata/aconfig/maps.bak"
 
-ui_print "[+] Fixing AConfig maps"
+    if [ -z "$MODDIR" ];
+        then MODDIR=${MODPATH:-.}
+    fi
 
-if [ -d "$TARGET_DIR" ]; 
+    ui_print "[+] Fixing AConfig maps"
+    ui_print
+
+    if [ -d "$TARGET_DIR" ];
+        then
+            if [ -d "$BACKUP_DIR" ];
+                then
+                    ui_print "[+] Removing old backup..."
+                    if ! rm -rf "$BACKUP_DIR";
+                        then
+                            ui_print "[FAIL] Could not remove old backup"
+                            abort "[FAIL] Metadata partition might be busy or protected."
+                    fi
+            fi
+
+            ui_print "[+] Renaming directory..."
+            if mv "$TARGET_DIR" "$BACKUP_DIR";
+                then ui_print "[SUCCESS] Done. Restart your device twice."
+                else
+                    ui_print "[FAIL] Metadata partition might be busy or protected."
+                    abort "[FAIL] Could not rename $TARGET_DIR."
+            fi
+        else
+            ui_print "[FAIL] $TARGET_DIR not found"
+            abort "[FAIL] This script may already have been run on this system session."
+    fi
+
+    ui_print
+}
+
+if [ "${ACONFIG_MAP_FIX_ACTION:-0}" -ne 1 ];
     then
-        if [ -d "$BACKUP_DIR" ]; 
-            then
-                ui_print "[+] Removing old backup..."
-                rm -rf "$BACKUP_DIR"
-        fi
-
-        ui_print "[+] Renaming directory..."
-        mv "$TARGET_DIR" "$BACKUP_DIR"
-
-        if [ $? -eq 0 ]; 
-            then ui_print "[SUCCESS] Done. Restart your device twice."
-            else ui_print "[FAILED] Metadata partition might be busy or protected."
-        fi
-    else 
-        ui_print "[FAILED] $TARGET_DIR not found, something is very wrong"
-        ui_print "[FAILED] or this script was already ran on this system session"
+        aconfig_map_fix
+        abort "[SUCCESS] This script will now abort for a native cleanup."
 fi
-
-ui_print
-abort "This script will now abort for a native cleanup."

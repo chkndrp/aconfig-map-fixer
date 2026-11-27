@@ -4,3 +4,4 @@ description=Simple flashable script to fix AConfig maps after testing DSUs.
 author=chkndrp
 version=1.0
 versionCode=1
+oneshot=true
