@@ -37,6 +37,8 @@ python build.py
 - [Download module archive from releases](https://github.com/chkndrp/aconfig-map-fixer/releases/latest/download/aconfig-map-fixer.zip). There is also a [mirror at SourceForge](https://sourceforge.net/projects/aconfig-map-fixer/files)
 - Flash it in any superuser manager
 
+[![GitHub Releases](https://img.shields.io/github/downloads/chkndrp/aconfig-map-fixer/total?style=flat&logo=github&labelColor=black&color=black)](https://github.com/chkndrp/aconfig-map-fixer/releases) [![SourceForge Downloads](https://img.shields.io/sourceforge/dt/aconfig-map-fixer?style=flat&logo=sourceforge&labelColor=black&color=black)](https://sourceforge.net/projects/aconfig-map-fixer/files)
+
 ## Requirements
 - Magisk 20.4+
 - or any KernelSU/APatch/FKM version
