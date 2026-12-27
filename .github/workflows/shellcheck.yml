@@ -7,6 +7,10 @@ on:
       - ".shellcheckrc"
       - '.github/workflows/shellcheck.yml'
   pull_request:
+      paths:
+      - "**.sh"
+      - ".shellcheckrc"
+      - '.github/workflows/shellcheck.yml'
 
 permissions:
   contents: read
